@@ -5,7 +5,8 @@ public class ATBattle : MonoBehaviour
  
     private int _battleCount;
     private int _bellCount;
-
+    [SerializeField]
+    RewardTable _rewardTable;
 
     private void Start()
     {
@@ -25,6 +26,7 @@ public class ATBattle : MonoBehaviour
         {
             //上乗せテーブルに移動
             Debug.Log(_bellCount + "上乗せテーブルに移動");
+            _rewardTable.GetTable();
         }
         else
         {

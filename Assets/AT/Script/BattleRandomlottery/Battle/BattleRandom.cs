@@ -5,10 +5,10 @@ using UnityEngine;
 public class BattleRandom : MonoBehaviour
 {
     // アイテムのデータ
-    private Dictionary<int, string> itemInfo;
+    private Dictionary<int, string> BattleInfo;
 
     // ドロップ確率
-    private Dictionary<int, float> itemDropDict;
+    private Dictionary<int, float> BattleDict;
 
     // アイテム管理クラス
     [SerializeField]
@@ -54,23 +54,23 @@ public class BattleRandom : MonoBehaviour
     // 辞書の初期化
     void InitializeDicts()
     {
-        itemInfo = new Dictionary<int, string>();
+        BattleInfo = new Dictionary<int, string>();
 
-        itemInfo.Add(1, "榎木");
-        itemInfo.Add(2, "洞口");
-        itemInfo.Add(3, "蒲生");
-        itemInfo.Add(4, "浜岡");
-        itemInfo.Add(5, "青島");
-        itemInfo.Add(6, "ミニミニ");
+        BattleInfo.Add(1, "榎木");
+        BattleInfo.Add(2, "洞口");
+        BattleInfo.Add(3, "蒲生");
+        BattleInfo.Add(4, "浜岡");
+        BattleInfo.Add(5, "青島");
+        BattleInfo.Add(6, "ミニミニ");
 
-        itemDropDict = new Dictionary<int, float>();
+        BattleDict = new Dictionary<int, float>();
 
-        itemDropDict.Add(1, _EnokiMember);
-        itemDropDict.Add(2, _DouguchiMember);
-        itemDropDict.Add(3, _GamouMember);
-        itemDropDict.Add(4, _HamaokaMember);
-        itemDropDict.Add(5, _AoshimaMember);
-        itemDropDict.Add(6, _MINIMINIMember);
+        BattleDict.Add(1, _EnokiMember);
+        BattleDict.Add(2, _DouguchiMember);
+        BattleDict.Add(3, _GamouMember);
+        BattleDict.Add(4, _HamaokaMember);
+        BattleDict.Add(5, _AoshimaMember);
+        BattleDict.Add(6, _MINIMINIMember);
     }
 
     // 重み付き抽選
@@ -78,7 +78,7 @@ public class BattleRandom : MonoBehaviour
     {
         float total = 0f;
 
-        foreach (KeyValuePair<int, float> elem in itemDropDict)
+        foreach (KeyValuePair<int, float> elem in BattleDict)
         {
             total += elem.Value;
         }
@@ -92,7 +92,7 @@ public class BattleRandom : MonoBehaviour
 
         float randomPoint = Random.value * total;
 
-        foreach (KeyValuePair<int, float> elem in itemDropDict)
+        foreach (KeyValuePair<int, float> elem in BattleDict)
         {
             if (randomPoint < elem.Value)
             {
