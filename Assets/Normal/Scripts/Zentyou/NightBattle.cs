@@ -187,7 +187,7 @@ public class NightBattle : MonoBehaviour
     /// </summary>
     public void SelectEvent()
     {
-        if (!Normal_GameManager.instance.IsNightBattle && CurrentNightBattleGameCount >= MaxNightBattleGame) return;
+        if (!Normal_GameManager.instance.IsNightBattle || CurrentNightBattleGameCount >= MaxNightBattleGame) return;
 
         // ’Š‘I
         CurrentEventType = (eEventType)Random.Range(0, (int)eEventType.EventMax);

@@ -370,6 +370,8 @@ public partial class SlotGameManager
         
         nightBattle.ResetShutterPos();
 
+        Normal_GameManager.instance.AddHiStateCount();
+
         //ShowStoppedSymbols();
 
         CheckHitRole();

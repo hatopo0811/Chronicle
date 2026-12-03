@@ -12,11 +12,13 @@ public class UIManager : MonoBehaviour
 
 
     // デバックテキスト
+    [SerializeField] private TextMeshProUGUI nowPoint;
     [SerializeField] private TextMeshProUGUI modeText;
     [SerializeField] private TextMeshProUGUI cycleText;
     [SerializeField] private TextMeshProUGUI gameStateText;
     [SerializeField] private TextMeshProUGUI nightBattleGameCount;
-    [SerializeField] private TextMeshProUGUI nowPoint;
+    [SerializeField] private TextMeshProUGUI HiLowState;
+    [SerializeField] private TextMeshProUGUI NowHiStateCount;
 
 
 
@@ -105,8 +107,8 @@ public class UIManager : MonoBehaviour
         cycleText.text = "NowCycle : " + normalInstance.cycleCount.ToString();
         gameStateText.text = "NowState : " + normalInstance.GameState.ToString();
         nowPoint.text = "NowPoint : " + pointinstance.NowPoint.ToString();
-
-
+        HiLowState.text = "NowHiLowState : " + normalInstance.InternalState.ToString();
+        NowHiStateCount.text = "NowHiStateCount : " + normalInstance.HiStateCount.ToString();
     }
 
     /// <summary>

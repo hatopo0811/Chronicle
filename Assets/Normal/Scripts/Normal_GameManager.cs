@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
@@ -9,6 +10,7 @@ public class Normal_GameManager : MonoBehaviour
 {
     public static Normal_GameManager instance = null;
 
+    
 
      
     // ゲームステート
@@ -24,6 +26,9 @@ public class Normal_GameManager : MonoBehaviour
     public eInternalState InternalState { get; private set; }
     public bool IsLow { get { return InternalState == eInternalState.Low; } }
     public bool IsHigh { get { return InternalState == eInternalState.High; } }
+
+    const int MAX_HI_STATE = 15;
+    public int HiStateCount { get; private set; }
 
 
     // ゲーム数はまなとのHOHANAしているファイルにもともとあった物を使っている
@@ -66,6 +71,11 @@ public class Normal_GameManager : MonoBehaviour
             InternalState = eInternalState.Low;
         }
 
+        // スイカでの高確移行抽選
+        if (SlotGameManager.instance.IsSuika)
+        {
+            LotteryHighModeBysuika();
+        }
     }
 
     /// <summary>
@@ -110,9 +120,21 @@ public class Normal_GameManager : MonoBehaviour
         if (!IsNormal) return;
 
         // 50%で高確に移行
-        if (Random.Range(GameConst.RANDOM_MIN, GameConst.RANDOM_MAX) > 50)
+        if (Random.Range(GameConst.RANDOM_MIN, GameConst.RANDOM_MAX) > 20)
         {
             InternalState = eInternalState.High;
+            
+            HiStateCount = 0;
+        }
+    }
+    public void AddHiStateCount()
+    {
+        if (!IsHigh) return;
+        HiStateCount++;
+        if (HiStateCount == MAX_HI_STATE)
+        {
+            InternalState = eInternalState.Low;
+            HiStateCount = 0;
         }
     }
 
