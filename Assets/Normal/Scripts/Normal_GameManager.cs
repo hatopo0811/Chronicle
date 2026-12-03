@@ -22,13 +22,9 @@ public class Normal_GameManager : MonoBehaviour
     public bool IsCZ { get { return GameState == eGameState.CZ; } }
     public bool IsAT { get { return GameState == eGameState.AT; } }
 
-    // 状態管理
-    public eInternalState InternalState { get; private set; }
-    public bool IsLow { get { return InternalState == eInternalState.Low; } }
-    public bool IsHigh { get { return InternalState == eInternalState.High; } }
+    
 
-    const int MAX_HI_STATE = 15;
-    public int HiStateCount { get; private set; }
+    
 
 
     // ゲーム数はまなとのHOHANAしているファイルにもともとあった物を使っている
@@ -61,21 +57,9 @@ public class Normal_GameManager : MonoBehaviour
             SelectMode();
         }
 
-        // 状態管理デバックキー
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            InternalState = eInternalState.High;
-        }
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            InternalState = eInternalState.Low;
-        }
+        
 
-        // スイカでの高確移行抽選
-        if (SlotGameManager.instance.IsSuika)
-        {
-            LotteryHighModeBysuika();
-        }
+        
     }
 
     /// <summary>
@@ -111,32 +95,8 @@ public class Normal_GameManager : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// 通常時の状態(低確・高確)抽選
-    /// スイカ成立時または各状態(優出モード、激走チャージ、超抜チャレンジ)終了時に抽選
-    /// </summary>
-    private void LotteryHighModeBysuika()
-    {
-        if (!IsNormal) return;
-
-        // 50%で高確に移行
-        if (Random.Range(GameConst.RANDOM_MIN, GameConst.RANDOM_MAX) > 20)
-        {
-            InternalState = eInternalState.High;
-            
-            HiStateCount = 0;
-        }
-    }
-    public void AddHiStateCount()
-    {
-        if (!IsHigh) return;
-        HiStateCount++;
-        if (HiStateCount == MAX_HI_STATE)
-        {
-            InternalState = eInternalState.Low;
-            HiStateCount = 0;
-        }
-    }
+    
+    
 
 
 }

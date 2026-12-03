@@ -30,8 +30,10 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private lotteryJudge lotteryJudge;
     [SerializeField] private NightBattle nightBattle;
+
     private Normal_GameManager normalInstance = null;
-    private PointManager pointinstance = null;
+    private PointManager pointInstance = null;
+    private NormalLotteryManager lotteeryInstance = null;
 
     private void Awake()
     {
@@ -46,10 +48,14 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         normalInstance = Normal_GameManager.instance;
-        pointinstance = PointManager.instance;
+        pointInstance = PointManager.instance;
+        lotteeryInstance = NormalLotteryManager.instance;
+
+
+
         modeText.text = "NowMode : " + normalInstance.Mode.ToString();
         cycleText.text = "NowCycle : " + normalInstance.cycleCount.ToString();
-        gameStateText.text = "NowState : " + Normal_GameManager.instance.GameState.ToString();
+        gameStateText.text = "NowState : " + normalInstance.GameState.ToString();
         
 
 
@@ -61,7 +67,7 @@ public class UIManager : MonoBehaviour
     {
 
         // 100ポイントを超えたら榎木を出す
-        if ((int)eTargetPoint.Point100 < pointinstance.NowPoint)
+        if ((int)eTargetPoint.Point100 < pointInstance.NowPoint)
         {
             Enoki.SetActive(true);
         }
@@ -103,12 +109,12 @@ public class UIManager : MonoBehaviour
 
 
         // 常に表示
-        modeText.text = "NowMode : " + normalInstance.Mode.ToString();
-        cycleText.text = "NowCycle : " + normalInstance.cycleCount.ToString();
-        gameStateText.text = "NowState : " + normalInstance.GameState.ToString();
-        nowPoint.text = "NowPoint : " + pointinstance.NowPoint.ToString();
-        HiLowState.text = "NowHiLowState : " + normalInstance.InternalState.ToString();
-        NowHiStateCount.text = "NowHiStateCount : " + normalInstance.HiStateCount.ToString();
+        modeText.text        = "NowMode : "         + normalInstance.Mode.ToString();
+        cycleText.text       = "NowCycle : "        + normalInstance.cycleCount.ToString();
+        gameStateText.text   = "NowState : "        + normalInstance.GameState.ToString();
+        nowPoint.text        = "NowPoint : "        + pointInstance.NowPoint.ToString();
+        HiLowState.text      = "NowHiLowState : "   + lotteeryInstance.InternalState.ToString();
+        NowHiStateCount.text = "NowHiStateCount : " + lotteeryInstance.HighStateCount.ToString();
     }
 
     /// <summary>

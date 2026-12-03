@@ -56,7 +56,6 @@ public partial class SlotGameManager
         }
         else
         {
-            Debug.Log("リプレイ再遊技：BET不要");
             replayNextGame = false;
         }
 
@@ -209,11 +208,6 @@ public partial class SlotGameManager
         // 待機中のSpace連打・モード切替を防ぐ
         GameStarted = true;
 
-        Debug.Log(
-            "[クロニクル] 回転前ウェイト開始：" +
-            stopEnableDelay +
-            "秒"
-        );
 
         // ウェイト終了後に回転
         StartCoroutine(StartReelsAfterWait());
@@ -266,14 +260,6 @@ public partial class SlotGameManager
         spinStartTime = Time.time;
 
         canStopReels = true;
-
-        Debug.Log(
-            "[クロニクル] ウェイト終了・リール回転開始"
-        );
-
-        Debug.Log(
-            "[クロニクル] 停止受付開始"
-        );
 
         // =========================================
         // ★変更：回転後にナビ通知
@@ -370,7 +356,7 @@ public partial class SlotGameManager
         
         nightBattle.ResetShutterPos();
 
-        Normal_GameManager.instance.AddHiStateCount();
+        NormalLotteryManager.instance.AddHiStateCount();
 
         //ShowStoppedSymbols();
 

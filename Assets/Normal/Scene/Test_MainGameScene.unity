@@ -4721,6 +4721,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1092663709}
   m_CullTransparentMesh: 1
+--- !u!1 &1137413520
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1137413522}
+  - component: {fileID: 1137413521}
+  m_Layer: 0
+  m_Name: NormalLotteryManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1137413521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137413520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30b8ed5239586434c83ecae5bca5fd80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NormalLotteryManager
+--- !u!4 &1137413522
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137413520}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 960, y: 540, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1161262297
 GameObject:
   m_ObjectHideFlags: 0
@@ -7494,7 +7538,7 @@ MonoBehaviour:
   AT_UICanvas: {fileID: 1767380346}
   CZ_UICanvas: {fileID: 0}
   nowPoint: {fileID: 2117296387}
-  modeText: {fileID: 1381757164}
+  modeText: {fileID: 432607391}
   cycleText: {fileID: 1508496040}
   gameStateText: {fileID: 1381757164}
   nightBattleGameCount: {fileID: 1534469614}
@@ -10357,3 +10401,4 @@ SceneRoots:
   - {fileID: 1048817477}
   - {fileID: 1673522393}
   - {fileID: 1767380350}
+  - {fileID: 1137413522}
