@@ -6703,11 +6703,13 @@ MonoBehaviour:
   nightBattle_UICanvas: {fileID: 18274085}
   AT_UICanvas: {fileID: 1767380346}
   CZ_UICanvas: {fileID: 0}
+  nowPoint: {fileID: 2117296387}
   modeText: {fileID: 1381757164}
   cycleText: {fileID: 1508496040}
   gameStateText: {fileID: 1381757164}
   nightBattleGameCount: {fileID: 1534469614}
-  nowPoint: {fileID: 2117296387}
+  HiLowState: {fileID: 0}
+  NowHiStateCount: {fileID: 0}
   Enoki: {fileID: 1970829217}
   lotteryJudge: {fileID: 1979918996}
   nightBattle: {fileID: 692708831}
@@ -7463,6 +7465,78 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1791116588
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1791116590}
+  - component: {fileID: 1791116591}
+  - component: {fileID: 1791116592}
+  - component: {fileID: 1791116593}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1791116590
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791116588}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1282.3993, y: 471.3519, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1791116591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791116588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a70b0c0af7faa24f8cc6b733c54c636, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleRandomManager
+  _atBattle: {fileID: 1791116593}
+--- !u!114 &1791116592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791116588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 653fdd308f4db5048b2c176bd349d3ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleRandom
+  _battleRandomManager: {fileID: 1791116591}
+--- !u!114 &1791116593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791116588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af5c3b0916e9ec9438f6c811debd9232, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ATBattle
 --- !u!1 &1796060821
 GameObject:
   m_ObjectHideFlags: 0
@@ -8844,7 +8918,6 @@ GameObject:
   - component: {fileID: 1979918998}
   - component: {fileID: 1979918997}
   - component: {fileID: 1979918996}
-  - component: {fileID: 1979919001}
   m_Layer: 0
   m_Name: _ATManager
   m_TagString: Untagged
@@ -8945,19 +9018,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1767380350}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1979919001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1979918995}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c220820c0c94e33409b63733b359e5a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ATManager
-  <ATMode>k__BackingField: 0
 --- !u!1 &1999948516
 GameObject:
   m_ObjectHideFlags: 0
@@ -9990,3 +10050,4 @@ SceneRoots:
   - {fileID: 2118146385}
   - {fileID: 1673522393}
   - {fileID: 1767380350}
+  - {fileID: 1791116590}
