@@ -32,7 +32,7 @@ public class RewardTable : MonoBehaviour
         TableC = C;
         TableD = D;
         
-        Debug.Log("A:" + TableA + " B:" + TableB + " C:" + TableC + " D:" + TableD);
+        //Debug.Log("A:" + TableA + " B:" + TableB + " C:" + TableC + " D:" + TableD);
     }
 
    
@@ -47,6 +47,7 @@ public class RewardTable : MonoBehaviour
         if (TableId != 0)
         {
             // RewardTableManager‚Ìˆ—‚ğŒÄ‚Ño‚·
+          
             _rewardTableManager.GetTable(TableId);
         }
         else

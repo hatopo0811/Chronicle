@@ -19,19 +19,10 @@ public enum eATMode
     Invalid = -1,
     Digestion,      //消化中
     Battle,         //バトル中
-    Specialized     //特化ゾーン中
+    Specialized,    //特化ゾーン中
+    CBattles        //連戦中
 }
 
 
-//報酬Table
-public enum eReward
-{
-    Invalid = -1,
-    RewardA,
-    RewardB,
-    RewardC,
-    RewardD,
-    RewardE
-}
 
 

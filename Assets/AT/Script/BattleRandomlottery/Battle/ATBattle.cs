@@ -25,14 +25,21 @@ public class ATBattle : MonoBehaviour
         if (_Judge <= _bellCount)
         {
             //上乗せテーブルに移動
-            Debug.Log(_bellCount + "上乗せテーブルに移動");
+            //Debug.Log(_bellCount + "上乗せテーブルに移動");
             _rewardTable.GetTable();
+
+            if (_Judge <= 25)
+            {
+                Debug.Log("連戦発動");
+                //連戦の処理を書く
+
+            }
+
         }
         else
         {
             //通常時に戻る
-            Debug.Log(_bellCount + "通常時に戻る");
-
+            //Debug.Log(_bellCount + "通常時に戻る");
         }
 
 

@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class RewardTableManager : MonoBehaviour
 {
+    [SerializeField]
+    private RewadTableJudge _rewadTableJudge;
 
-    private int TableId;
     public void GetTable(int TableId)
     {
         switch (TableId)
@@ -24,42 +25,72 @@ public class RewardTableManager : MonoBehaviour
                 GetTableD(4);
                 break;
 
-            case 5:
-                GetTableE(5);
-                break;
-
            
+        }
+    }
+
+    public void GetReward(int rewardId)
+    {
+        switch (rewardId)
+        {
+            case 1:
+                GetVStock();
+                break;
+            case 2:
+                GetZensoku();
+                break;
+            case 3:
+                GetGoldVStock();
+                break;
+            case 4:
+                GetMiseteyaru();
+                break;
         }
     }
 
     void GetTableA(int TableId)
     {
-        Debug.Log(TableId+"テーブルAを獲得！");
+       
+        _rewadTableJudge.GetItemRamdom(0.94f, 0.040f, 0.016f, 0.004f);
+        _rewadTableJudge.GetItem();
     }
 
     void GetTableB(int TableId)
     {
-        Debug.Log(TableId+"テーブルBを獲得！");
+        _rewadTableJudge.GetItemRamdom(0.035f, 0.035f, 0.020f, 0.010f);
+        _rewadTableJudge.GetItem();
     }
 
     void GetTableC(int TableId)
     {
-        Debug.Log(TableId+"テーブルCを獲得！");
+        _rewadTableJudge.GetItemRamdom(0.025f, 0.025f, 0.025f, 0.025f);
+        _rewadTableJudge.GetItem();
     }
 
     void GetTableD(int TableId)
     {
-        Debug.Log(TableId+"テーブルDを獲得！");
+        _rewadTableJudge.GetItemRamdom(0f, 0f, 0.050f, 0.050f);
+        _rewadTableJudge.GetItem();
     }
 
-    void GetTableE(int TableId)
+    
+   void GetVStock()
     {
-        Debug.Log(TableId+"テーブルEを獲得！");
+       Debug.Log("Vストックを獲得！");
+    }
+    void GetZensoku()
+    {
+       Debug.Log("全速を獲得！");
+    }
+    void GetGoldVStock()
+    {
+       Debug.Log("ゴールドVストックを獲得！");
+    }
+    void GetMiseteyaru()
+    {
+       Debug.Log("見せてやるを獲得！");
     }
 
-   
 
 
-
-
-}
+    }
