@@ -2,9 +2,8 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class Entity_SuperPointZoneData : ScriptableObject
+public class Entity_SuperPointZoneMasterData : ScriptableObject
 {	
-
 	public List<Sheet> sheets = new List<Sheet> ();
 
 	[System.SerializableAttribute]
@@ -18,6 +17,7 @@ public class Entity_SuperPointZoneData : ScriptableObject
 	public class Param
 	{
 		
+		public string normalState;
 		public string hitRole;
 		public int hitRate;
 	}

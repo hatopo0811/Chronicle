@@ -91,14 +91,7 @@ public partial class SlotGameManager
 
         PrepareChronicleATBellGame();
 
-        Debug.Log(
-            "[クロニクル] モード=" +
-            CurrentChronicleMode +
-            " / 今回の成立役=" +
-            GetRoleName(CurrentRole) +
-            " / 内部ID=" +
-            CurrentRole
-        );
+        
 
         if (DebugText != null)
             DebugText.text = GetRoleName(CurrentRole);
@@ -350,7 +343,7 @@ public partial class SlotGameManager
 
         _judge.GetJudgeRole();
 
-       
+        NormalLotteryManager.instance.LotteryPointFocusZone();
 
         _numberofgames.GetSetNum();
         

@@ -46,14 +46,7 @@ public partial class ReelController
         pseudoPlayMode = enabled;
 
 
-        Debug.Log(
-            GetReelName() +
-            " 疑似遊戯=" +
-            pseudoPlayMode +
-            " / 最大スベリ=" +
-            CurrentMaxSlipCount +
-            "コマ"
-        );
+        
     }
 
 
@@ -96,9 +89,7 @@ public partial class ReelController
             int chronicleSlip = FindChronicleSlip(baseCenterIndex);
             SetStopDistance(distanceToBoundary, chronicleSlip);
 
-            Debug.Log(GetReelName() +
-                " CHRONICLE: " + gameManager.CurrentRole +
-                " / " + chronicleSlip + "コマ滑り");
+            
             return;
         }
 

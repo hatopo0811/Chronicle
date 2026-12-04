@@ -94,7 +94,7 @@ public enum eGameState
 
 public enum eInternalState
 {
-    Low, // ’Êí
+    Normal, // ’Êí
     High    // ‚Šm
 
 }
