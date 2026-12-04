@@ -2,60 +2,62 @@ using UnityEngine;
 
 public class RewardTableManager : MonoBehaviour
 {
+
+    private int TableId;
     public void GetTable(int TableId)
     {
         switch (TableId)
         {
             case 1:
-                GetTableA();
+                GetTableA(1);
                 break;
 
             case 2:
-                GetTableB();
+                GetTableB(2);
                 break;
 
             case 3:
-                GetTableC();
+                GetTableC(3);
                 break;
 
             case 4:
-                GetTableD();
+                GetTableD(4);
                 break;
 
             case 5:
-                GetTableE();
+                GetTableE(5);
                 break;
 
            
         }
     }
 
-    void GetTableA()
+    void GetTableA(int TableId)
     {
-        Debug.Log("テーブルAを獲得！");
+        Debug.Log(TableId+"テーブルAを獲得！");
     }
 
-    void GetTableB()
+    void GetTableB(int TableId)
     {
-        Debug.Log("テーブルBを獲得！");
+        Debug.Log(TableId+"テーブルBを獲得！");
     }
 
-    void GetTableC()
+    void GetTableC(int TableId)
     {
-        Debug.Log("テーブルCを獲得！");
+        Debug.Log(TableId+"テーブルCを獲得！");
     }
 
-    void GetTableD()
+    void GetTableD(int TableId)
     {
-        Debug.Log("テーブルDを獲得！");
+        Debug.Log(TableId+"テーブルDを獲得！");
     }
 
-    void GetTableE()
+    void GetTableE(int TableId)
     {
-        Debug.Log("テーブルEを獲得！");
+        Debug.Log(TableId+"テーブルEを獲得！");
     }
 
-  
+   
 
 
 

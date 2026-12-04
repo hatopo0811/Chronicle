@@ -18,14 +18,22 @@ public class RewardTable : MonoBehaviour
 
     
 
-    private float TableA = 0.30f;
-    private float TableB = 0.24f;
-    private float TableC = 0.25f;
-    private float TableD = 0.17f;  
-    private float TableE = 0.02f;  
+    private float TableA;
+    private float TableB;
+    private float TableC;
+    private float TableD;  
+  
   
 
-
+    public void GetTableRamdom(float A, float B, float C, float D)
+    {
+        TableA = A;
+        TableB = B;
+        TableC = C;
+        TableD = D;
+        
+        Debug.Log("A:" + TableA + " B:" + TableB + " C:" + TableC + " D:" + TableD);
+    }
 
    
 
@@ -56,7 +64,7 @@ public class RewardTable : MonoBehaviour
         TableInfo.Add(2, "B");
         TableInfo.Add(3, "C");
         TableInfo.Add(4, "D");
-        TableInfo.Add(5, "E");
+        
         
 
         TableDict = new Dictionary<int, float>();
@@ -65,7 +73,6 @@ public class RewardTable : MonoBehaviour
         TableDict.Add(2, TableB);
         TableDict.Add(3, TableC);
         TableDict.Add(4, TableD);
-        TableDict.Add(5, TableE);
         
     }
 
@@ -100,4 +107,6 @@ public class RewardTable : MonoBehaviour
 
         return 0;
     }
+
+   
 }

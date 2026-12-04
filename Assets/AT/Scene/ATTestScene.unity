@@ -7477,6 +7477,8 @@ GameObject:
   - component: {fileID: 1791116591}
   - component: {fileID: 1791116592}
   - component: {fileID: 1791116593}
+  - component: {fileID: 1791116595}
+  - component: {fileID: 1791116594}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -7537,6 +7539,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af5c3b0916e9ec9438f6c811debd9232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ATBattle
+  _rewardTable: {fileID: 1791116595}
+--- !u!114 &1791116594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791116588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4414324a746db8d4d863307d58b51cbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RewardTableManager
+--- !u!114 &1791116595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791116588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 650fa828727490540bd04bd076a29915, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RewardTable
+  _rewardTableManager: {fileID: 1791116594}
 --- !u!1 &1796060821
 GameObject:
   m_ObjectHideFlags: 0
