@@ -29,9 +29,9 @@ public class MasterDataManager : MonoBehaviour
     private MasterDataManager()
     {
         // メッセージ情報の読み込み
-        _messageData = Load<Entity_MessageData, Entity_MessageData.Sheet, Entity_MessageData.Param>("MessageData");
+        //_messageData = Load<Entity_MessageData, Entity_MessageData.Sheet, Entity_MessageData.Param>("MessageData");
         // フロア情報の読み込み
-        SPointData = Load<Entity_FloorData, Entity_FloorData.Sheet, Entity_FloorData.Param>("FloorData")[0];
+        //SPointData = Load<Entity_FloorData, Entity_FloorData.Sheet, Entity_FloorData.Param>("FloorData")[0];
         
     }
 
@@ -71,7 +71,7 @@ public class MasterDataManager : MonoBehaviour
     {
         for (int i = 0; i < SPointData.Count; i++)
         {
-            if (SPointData[i].floorCount != floorCount) continue;
+            //if (SPointData[i].floorCount != floorCount) continue;
             // データが一致するものを返す
             return SPointData[i];
         }
