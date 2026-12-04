@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-public class MasterDataManager : MonoBehaviour
+public class MasterDataManager
 {
     private static MasterDataManager _instance;
 
@@ -10,17 +10,19 @@ public class MasterDataManager : MonoBehaviour
     {
         get
         {
-            if (_instance == null) _instance = new MasterDataManager();
+            if (_instance == null)
+                _instance = new MasterDataManager();
 
             return _instance;
         }
     }
-    // マスターデーターのファイルパス
+
+    // マスターデータのファイルパス
     private const string _DATA_PATH = "MasterData/";
 
-    // フロア情報
-    private List<Entity_SuperPointZoneData.Param> SPointData = null;
-    
+
+    // ポイント特化ゾーン当選率データ
+    private List<Entity_SuperPointZoneMasterData.Param> SPointHitRateData = null;
 
 
     /// <summary>
@@ -28,32 +30,34 @@ public class MasterDataManager : MonoBehaviour
     /// </summary>
     private MasterDataManager()
     {
-        // メッセージ情報の読み込み
-        //_messageData = Load<Entity_MessageData, Entity_MessageData.Sheet, Entity_MessageData.Param>("MessageData");
-        // フロア情報の読み込み
-        //SPointData = Load<Entity_FloorData, Entity_FloorData.Sheet, Entity_FloorData.Param>("FloorData")[0];
-        
+        // ポイント特化ゾーン当選率データ読み込み
+        SPointHitRateData =
+            Load<Entity_SuperPointZoneMasterData,
+                 Entity_SuperPointZoneMasterData.Sheet,
+                 Entity_SuperPointZoneMasterData.Param>("SuperPointZoneData")[0];
+
+
     }
+
 
     /// <summary>
     /// マスターデータ読み込み
     /// </summary>
-    /// <typeparam name="T1"></typeparam>
-    /// <typeparam name="T2"></typeparam>
-    /// <typeparam name="T3"></typeparam>
-    /// <param name="dataName"></param>
-    /// <returns></returns>
     private List<List<T3>> Load<T1, T2, T3>(string dataName) where T1 : ScriptableObject
     {
         // ファイルを読み込む
         T1 sourceData = Resources.Load<T1>(_DATA_PATH + dataName);
-        // 名称指定でシートを取得
+        if (sourceData == null)
+        {
+            Debug.LogError($"マスターデータが見つかりません：{dataName}");
+            return new List<List<T3>>();
+        }
+        // シート取得
         FieldInfo sheetField = typeof(T1).GetField("sheets");
         List<T2> sheetListData = sheetField.GetValue(sourceData) as List<T2>;
-
-        // 名称指定で変数を取得
-        FieldInfo listField = typeof(T2).GetField("list");
         List<List<T3>> paramList = new List<List<T3>>();
+        // シート内のデータ取得
+        FieldInfo listField = typeof(T2).GetField("list");
         foreach (object element in sheetListData)
         {
             List<T3> param = listField.GetValue(element) as List<T3>;
@@ -62,22 +66,29 @@ public class MasterDataManager : MonoBehaviour
         return paramList;
     }
 
+
     /// <summary>
-    /// フロアマスターデータ取得
+    /// ポイント特化ゾーン当選率取得
     /// </summary>
-    /// <param name="floorCount"></param>
-    /// <returns></returns>
-    public Entity_SuperPointZoneData.Param GetFloorData(int floorCount)
+    public int GetSuperPointZoneHitRate(eInternalState normalState, SlotGameManager.HitRoleType hitRole)
     {
-        for (int i = 0; i < SPointData.Count; i++)
+
+        
+        foreach (var data in SPointHitRateData)
         {
-            //if (SPointData[i].floorCount != floorCount) continue;
-            // データが一致するものを返す
-            return SPointData[i];
+            // 状態が一致しなければスキップ
+            if (data.normalState != normalState.ToString()) continue;
+
+            // レア役が一致しなければスキップ
+            if (data.hitRole != hitRole.ToString()) continue;
+
+            // 当選率を返す
+            return data.hitRate;
         }
-        return null;
+
+        Debug.LogWarning(
+            $"当選率データが見つかりません State:{normalState} Role:{hitRole}");
+
+        return 0;
     }
-
-    
-
 }

@@ -18,9 +18,9 @@ public class SuperPointZoneData_importer : AssetPostprocessor {
 			if (!filePath.Equals (asset))
 				continue;
 				
-			Entity_SuperPointZoneData data = (Entity_SuperPointZoneData)AssetDatabase.LoadAssetAtPath (exportPath, typeof(Entity_SuperPointZoneData));
+			Entity_SuperPointZoneMasterData data = (Entity_SuperPointZoneMasterData)AssetDatabase.LoadAssetAtPath (exportPath, typeof(Entity_SuperPointZoneMasterData));
 			if (data == null) {
-				data = ScriptableObject.CreateInstance<Entity_SuperPointZoneData> ();
+				data = ScriptableObject.CreateInstance<Entity_SuperPointZoneMasterData> ();
 				AssetDatabase.CreateAsset ((ScriptableObject)data, exportPath);
 				data.hideFlags = HideFlags.NotEditable;
 			}
@@ -41,17 +41,18 @@ public class SuperPointZoneData_importer : AssetPostprocessor {
 						continue;
 					}
 
-					Entity_SuperPointZoneData.Sheet s = new Entity_SuperPointZoneData.Sheet ();
+					Entity_SuperPointZoneMasterData.Sheet s = new Entity_SuperPointZoneMasterData.Sheet ();
 					s.name = sheetName;
 				
 					for (int i=1; i<= sheet.LastRowNum; i++) {
 						IRow row = sheet.GetRow (i);
 						ICell cell = null;
 						
-						Entity_SuperPointZoneData.Param p = new Entity_SuperPointZoneData.Param ();
+						Entity_SuperPointZoneMasterData.Param p = new Entity_SuperPointZoneMasterData.Param ();
 						
-					cell = row.GetCell(0); p.hitRole = (cell == null ? "" : cell.StringCellValue);
-					cell = row.GetCell(1); p.hitRate = (int)(cell == null ? 0 : cell.NumericCellValue);
+					cell = row.GetCell(0); p.normalState = (cell == null ? "" : cell.StringCellValue);
+					cell = row.GetCell(1); p.hitRole = (cell == null ? "" : cell.StringCellValue);
+					cell = row.GetCell(2); p.hitRate = (int)(cell == null ? 0 : cell.NumericCellValue);
 						s.list.Add (p);
 					}
 					data.sheets.Add(s);

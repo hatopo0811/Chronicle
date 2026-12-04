@@ -208,24 +208,24 @@ public class ReelMasterLoader : MonoBehaviour
             RightReel.Count != 20
         )
         {
-            Debug.LogWarning(
-                "リール配列は20コマ想定です。" +
-                " 左：" + LeftReel.Count +
-                " 中：" + CenterReel.Count +
-                " 右：" + RightReel.Count
-            );
+            //Debug.LogWarning(
+            //    "リール配列は20コマ想定です。" +
+            //    " 左：" + LeftReel.Count +
+            //    " 中：" + CenterReel.Count +
+            //    " 右：" + RightReel.Count
+            //);
         }
 
         // =====================================
         // 読み込み成功
         // =====================================
 
-        Debug.Log(
-            "忍者リール配列 読み込み完了！" +
-            " 左：" + LeftReel.Count +
-            " / 中：" + CenterReel.Count +
-            " / 右：" + RightReel.Count
-        );
+        //Debug.Log(
+        //    "忍者リール配列 読み込み完了！" +
+        //    " 左：" + LeftReel.Count +
+        //    " / 中：" + CenterReel.Count +
+        //    " / 右：" + RightReel.Count
+        //);
     }
 
     // =========================================

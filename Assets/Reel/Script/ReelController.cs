@@ -202,14 +202,14 @@ public partial class ReelController : MonoBehaviour
             // デバッグ
             // =================================
 
-            Debug.Log(
-                "上：" +
-                GetUpperSymbol() +
-                " / 中：" +
-                GetCenterSymbol() +
-                " / 下：" +
-                GetLowerSymbol()
-            );
+            //Debug.Log(
+            //    "上：" +
+            //    GetUpperSymbol() +
+            //    " / 中：" +
+            //    GetCenterSymbol() +
+            //    " / 下：" +
+            //    GetLowerSymbol()
+            //);
 
 
             // =================================

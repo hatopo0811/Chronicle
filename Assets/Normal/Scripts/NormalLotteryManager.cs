@@ -1,3 +1,4 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -5,16 +6,23 @@ public class NormalLotteryManager : MonoBehaviour
 {
     public static NormalLotteryManager instance = null;
 
+    private SlotGameManager _SlotManagerInstance = null;
+
+    [SerializeField] private TextMeshProUGUI testText;
+
 
     // 状態管理
     public eInternalState InternalState { get; private set; }
-    public bool IsLow { get { return InternalState == eInternalState.Low; } }
+    public bool IsLow { get { return InternalState == eInternalState.Normal; } }
     public bool IsHigh { get { return InternalState == eInternalState.High; } }
 
     const int MAX_HI_STATE = 15;
     public int HighStateCount { get; private set; }
 
     const int HIGH_STATE_LOTTERY_RATE = 50;
+
+
+    public bool IsGetSuperPoint {  get; private set; }
 
 
     private void Awake()
@@ -30,7 +38,7 @@ public class NormalLotteryManager : MonoBehaviour
     void Start()
     {
         
-
+        _SlotManagerInstance = SlotGameManager.instance;
 
         
     }
@@ -46,7 +54,7 @@ public class NormalLotteryManager : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.L))
         {
-            InternalState = eInternalState.Low;
+            InternalState = eInternalState.Normal;
         }
 
         // スイカでの高確移行抽選
@@ -85,7 +93,7 @@ public class NormalLotteryManager : MonoBehaviour
         HighStateCount++;
         if (HighStateCount == MAX_HI_STATE)
         {
-            InternalState = eInternalState.Low;
+            InternalState = eInternalState.Normal;
             HighStateCount = 0;
         }
     }
@@ -94,6 +102,21 @@ public class NormalLotteryManager : MonoBehaviour
     public void LotteryPointFocusZone()
     {
         // ★★★★★引いた役とその時の状態によって確率が変わっていくのでScriptableObjectで管理したい★★★★★
+
+        // マスターデータから取得したポイント特化ゾーン当選確率を格納
+        int hitRate = MasterDataManager.instance.GetSuperPointZoneHitRate(
+            InternalState, _SlotManagerInstance.CurrentHitRole);
+
+        if (Random.Range(GameConst.RANDOM_MIN,GameConst.RANDOM_MAX) < hitRate)
+        {
+            IsGetSuperPoint = true;
+
+            testText.text = "ポイント特化ゾーンゲット！！！！！！！！！";
+
+        }
+
+
+
 
 
 
