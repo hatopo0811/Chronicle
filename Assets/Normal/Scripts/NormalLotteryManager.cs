@@ -6,8 +6,6 @@ public class NormalLotteryManager : MonoBehaviour
 {
     public static NormalLotteryManager instance = null;
 
-    private SlotGameManager _SlotManagerInstance = null;
-
     [SerializeField] private TextMeshProUGUI testText;
 
 
@@ -38,7 +36,6 @@ public class NormalLotteryManager : MonoBehaviour
     void Start()
     {
         
-        _SlotManagerInstance = SlotGameManager.instance;
 
         
     }
@@ -103,9 +100,13 @@ public class NormalLotteryManager : MonoBehaviour
     {
         // ★★★★★引いた役とその時の状態によって確率が変わっていくのでScriptableObjectで管理したい★★★★★
 
+
         // マスターデータから取得したポイント特化ゾーン当選確率を格納
+        
+
+
         int hitRate = MasterDataManager.instance.GetSuperPointZoneHitRate(
-            InternalState, _SlotManagerInstance.CurrentHitRole);
+            InternalState, SlotGameManager.instance.CurrentHitRole);
 
         if (Random.Range(GameConst.RANDOM_MIN,GameConst.RANDOM_MAX) < hitRate)
         {

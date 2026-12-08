@@ -77,18 +77,25 @@ public class MasterDataManager
         foreach (var data in SPointHitRateData)
         {
             // 状態が一致しなければスキップ
-            if (data.normalState != normalState.ToString()) continue;
-
+            if (data.normalState != normalState.ToString())
+            {
+                Debug.LogWarning("状態が一致しません");
+                continue;
+            }
             // レア役が一致しなければスキップ
-            if (data.hitRole != hitRole.ToString()) continue;
-
+            if (data.hitRole != hitRole.ToString())
+            {
+                Debug.LogWarning("レア役が一致しません");
+                continue;
+            }
             // 当選率を返す
+            Debug.Log("確率取得完了");
             return data.hitRate;
         }
 
         Debug.LogWarning(
             $"当選率データが見つかりません State:{normalState} Role:{hitRole}");
 
-        return 0;
+        return -1;
     }
 }
