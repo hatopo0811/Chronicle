@@ -276,10 +276,10 @@ public partial class ReelController
             if (!atBell && reelType == ReelType.Left &&
                 !IsChronicleNormalLower(lowerIndex)) continue;
 
-            Debug.Log("[クロニクル][ベル停止] " + GetReelName()
-                + " / 停止段=" + row
-                + " / 入力=" + gameManager.PressedATBellOrder
-                + " / スベリ=" + slip);
+            //Debug.Log("[クロニクル][ベル停止] " + GetReelName()
+            //    + " / 停止段=" + row
+            //    + " / 入力=" + gameManager.PressedATBellOrder
+            //    + " / スベリ=" + slip);
             return slip;
         }
 

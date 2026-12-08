@@ -1,10 +1,10 @@
 
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public partial class SlotGameManager
 {
-
     [SerializeField]
     private Numberofgames _numberofgames;
     [SerializeField]
@@ -170,7 +170,9 @@ public partial class SlotGameManager
 
     private void StartAllReels()
     {
-      
+
+        
+
         // 演出選択
         nightBattle.SelectEvent();
         // シャッター閉じ演出
@@ -342,6 +344,9 @@ public partial class SlotGameManager
         
 
         _judge.GetJudgeRole();
+
+        // テスト
+        SlotGameManager.instance.CurrentHitRole = SlotGameManager.HitRoleType.StrongCherry;
 
         NormalLotteryManager.instance.LotteryPointFocusZone();
 
