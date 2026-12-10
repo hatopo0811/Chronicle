@@ -15,21 +15,15 @@ MonoBehaviour:
   sheets:
   - name: LotteryPointFocusZoneMasterData
     list:
-    - normalState: Normal
-      hitRole: Suika
+    - ID: 0
       hitRate: 10
-    - normalState: Normal
-      hitRole: Cherry
+    - ID: 1
       hitRate: 25
-    - normalState: Normal
-      hitRole: StrongCharry
+    - ID: 2
       hitRate: 60
-    - normalState: High
-      hitRole: Suika
+    - ID: 3
       hitRate: 20
-    - normalState: High
-      hitRole: Cherry
+    - ID: 4
       hitRate: 55
-    - normalState: High
-      hitRole: StrongCharry
+    - ID: 5
       hitRate: 35

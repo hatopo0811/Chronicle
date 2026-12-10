@@ -64,8 +64,8 @@ public partial class SlotGameManager
 
         leftStopped = centerStopped = rightStopped = false;
 
-        CurrentHitRole = HitRoleType.None;
-        CurrentHitLine = PayLine.None;
+        //CurrentHitRole = HitRoleType.None;
+        //CurrentHitLine = PayLine.None;
 
         SetPseudoPlayModeForAllReels(false);
 
@@ -345,10 +345,10 @@ public partial class SlotGameManager
 
         _judge.GetJudgeRole();
 
-        // テスト
-        SlotGameManager.instance.CurrentHitRole = SlotGameManager.HitRoleType.StrongCherry;
-
-        NormalLotteryManager.instance.LotteryPointFocusZone();
+        // 通常時に引いたレア役とその時の状態(通常or高確)によってポイント特化ゾーンを抽選する
+        NormalLotteryManager.instance.LotteryPointFocusZone(
+            NormalLotteryManager.instance.InternalState, 
+            SlotGameManager.instance.CurrentHitRole);
 
         _numberofgames.GetSetNum();
         

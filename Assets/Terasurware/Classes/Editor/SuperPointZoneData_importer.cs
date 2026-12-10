@@ -8,8 +8,8 @@ using NPOI.XSSF.UserModel;
 using NPOI.SS.UserModel;
 
 public class SuperPointZoneData_importer : AssetPostprocessor {
-	private static readonly string filePath = "Assets/Normal/MasterData/SuperPointZoneData.xlsx";
-	private static readonly string exportPath = "Assets/Normal/MasterData/SuperPointZoneData.asset";
+	private static readonly string filePath = "Assets/Normal/Resources/MasterData/SuperPointZoneData.xlsx";
+	private static readonly string exportPath = "Assets/Normal/Resources/MasterData/SuperPointZoneData.asset";
 	private static readonly string[] sheetNames = { "LotteryPointFocusZoneMasterData", };
 	
 	static void OnPostprocessAllAssets (string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)
@@ -50,9 +50,8 @@ public class SuperPointZoneData_importer : AssetPostprocessor {
 						
 						Entity_SuperPointZoneMasterData.Param p = new Entity_SuperPointZoneMasterData.Param ();
 						
-					cell = row.GetCell(0); p.normalState = (cell == null ? "" : cell.StringCellValue);
-					cell = row.GetCell(1); p.hitRole = (cell == null ? "" : cell.StringCellValue);
-					cell = row.GetCell(2); p.hitRate = (int)(cell == null ? 0 : cell.NumericCellValue);
+					cell = row.GetCell(0); p.ID = (int)(cell == null ? 0 : cell.NumericCellValue);
+					cell = row.GetCell(3); p.hitRate = (int)(cell == null ? 0 : cell.NumericCellValue);
 						s.list.Add (p);
 					}
 					data.sheets.Add(s);

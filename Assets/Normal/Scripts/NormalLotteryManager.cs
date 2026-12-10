@@ -9,6 +9,17 @@ public class NormalLotteryManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI testText;
 
 
+    // ポイント特化の抽選データID
+    private const int NORMAL_SUIKA_RATE_DATA      = 0;
+    private const int HIGH_SUIKA_RATE_DATA        = 1;
+    private const int NORMAL_CHARRY_RATE_DATA     = 2;
+    private const int HIGH_CHARRY_RATE_DATA       = 3;
+    private const int NORMAL_HIGHCHARRY_RATE_DATA = 4;
+    private const int HIGH_HIGHCHERRY_RATE_DATA   = 5;
+
+
+
+
     // 状態管理
     public eInternalState InternalState { get; private set; }
     public bool IsLow { get { return InternalState == eInternalState.Normal; } }
@@ -35,7 +46,6 @@ public class NormalLotteryManager : MonoBehaviour
 
     void Start()
     {
-        
 
         
     }
@@ -96,31 +106,46 @@ public class NormalLotteryManager : MonoBehaviour
     }
     
 
-    public void LotteryPointFocusZone()
+    public void LotteryPointFocusZone(
+        eInternalState internalState, 
+        SlotGameManager.HitRoleType currentHitRole)
     {
-        // ★★★★★引いた役とその時の状態によって確率が変わっていくのでScriptableObjectで管理したい★★★★★
+        int hitRateID = -1;
 
+        // ★★★★役だけの抽選になってしまっているため改良必須★★★★
+        switch (internalState, currentHitRole)
+        {
+            case (eInternalState.Normal,SlotGameManager.HitRoleType.Suika):
+                hitRateID = NORMAL_SUIKA_RATE_DATA;
+                break;
+            case (eInternalState.Normal, SlotGameManager.HitRoleType.Cherry):
+                hitRateID = NORMAL_CHARRY_RATE_DATA;
+                break;
+            case (eInternalState.Normal, SlotGameManager.HitRoleType.StrongCherry):
+                hitRateID = NORMAL_HIGHCHARRY_RATE_DATA;
+                break;
+            case (eInternalState.High, SlotGameManager.HitRoleType.Suika):
+                hitRateID = HIGH_SUIKA_RATE_DATA;
+                break;
+            case (eInternalState.High, SlotGameManager.HitRoleType.Cherry):
+                hitRateID = HIGH_CHARRY_RATE_DATA;
+                break;
+            case (eInternalState.High, SlotGameManager.HitRoleType.StrongCherry):
+                hitRateID = HIGH_HIGHCHERRY_RATE_DATA;
+                break;
+        }
 
         // マスターデータから取得したポイント特化ゾーン当選確率を格納
-        
+        Entity_SuperPointZoneMasterData.Param rateData = 
+            MasterDataManager.instance.GetSuperPointZoneHitRate(hitRateID);
 
-
-        int hitRate = MasterDataManager.instance.GetSuperPointZoneHitRate(
-            InternalState, SlotGameManager.instance.CurrentHitRole);
-
-        if (Random.Range(GameConst.RANDOM_MIN,GameConst.RANDOM_MAX) < hitRate)
+        // rateDataはcurrentHitRole次第で決まる。
+        if (Random.Range(GameConst.RANDOM_MIN, GameConst.RANDOM_MAX) < rateData.hitRate)
         {
             IsGetSuperPoint = true;
-
             testText.text = "ポイント特化ゾーンゲット！！！！！！！！！";
 
         }
-
-
-
-
-
-
     }
 
 

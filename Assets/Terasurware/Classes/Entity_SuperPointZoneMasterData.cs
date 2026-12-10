@@ -17,8 +17,7 @@ public class Entity_SuperPointZoneMasterData : ScriptableObject
 	public class Param
 	{
 		
-		public string normalState;
-		public string hitRole;
+		public int ID;
 		public int hitRate;
 	}
 }

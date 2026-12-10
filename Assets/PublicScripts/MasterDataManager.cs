@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class MasterDataManager
 {
@@ -70,32 +71,14 @@ public class MasterDataManager
     /// <summary>
     /// ポイント特化ゾーン当選率取得
     /// </summary>
-    public int GetSuperPointZoneHitRate(eInternalState normalState, SlotGameManager.HitRoleType hitRole)
+    public Entity_SuperPointZoneMasterData.Param GetSuperPointZoneHitRate(int rateID)
     {
-
-        
-        foreach (var data in SPointHitRateData)
+        for (int i = 0; i < SPointHitRateData.Count; i++)
         {
-            // 状態が一致しなければスキップ
-            if (data.normalState != normalState.ToString())
-            {
-                Debug.LogWarning("状態が一致しません");
-                continue;
-            }
-            // レア役が一致しなければスキップ
-            if (data.hitRole != hitRole.ToString())
-            {
-                Debug.LogWarning("レア役が一致しません");
-                continue;
-            }
-            // 当選率を返す
-            Debug.Log("確率取得完了");
-            return data.hitRate;
+            if (SPointHitRateData[i].ID != rateID) continue;
+
+            return SPointHitRateData[i];
         }
-
-        Debug.LogWarning(
-            $"当選率データが見つかりません State:{normalState} Role:{hitRole}");
-
-        return -1;
+        return null;
     }
 }
