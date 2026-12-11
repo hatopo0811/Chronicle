@@ -24,6 +24,8 @@ public class MasterDataManager
 
     // ポイント特化ゾーン当選率データ
     private List<Entity_SuperPointZoneMasterData.Param> SPointHitRateData = null;
+    // CZ当選率データ
+    private List<Entity_CZData.Param> CZRateData = null;
 
 
     /// <summary>
@@ -36,7 +38,8 @@ public class MasterDataManager
             Load<Entity_SuperPointZoneMasterData,
                  Entity_SuperPointZoneMasterData.Sheet,
                  Entity_SuperPointZoneMasterData.Param>("SuperPointZoneData")[0];
-
+        // CZ当選率データ読み込み
+        CZRateData = Load<Entity_CZData, Entity_CZData.Sheet, Entity_CZData.Param>("CZData")[0];
 
     }
 
@@ -73,6 +76,7 @@ public class MasterDataManager
     /// </summary>
     public Entity_SuperPointZoneMasterData.Param GetSuperPointZoneHitRate(int rateID)
     {
+        if (rateID < 0) return null;
         for (int i = 0; i < SPointHitRateData.Count; i++)
         {
             if (SPointHitRateData[i].ID != rateID) continue;
@@ -81,4 +85,21 @@ public class MasterDataManager
         }
         return null;
     }
+
+    /// <summary>
+    /// ポイント特化ゾーン当選率取得
+    /// </summary>
+    public Entity_CZData.Param GetCZHitRate(int rateID)
+    {
+        if (rateID < 0) return null;
+        for (int i = 0; i < CZRateData.Count; i++)
+        {
+            if (CZRateData[i].ID != rateID) continue;
+
+            return CZRateData[i];
+        }
+        return null;
+    }
+
+
 }

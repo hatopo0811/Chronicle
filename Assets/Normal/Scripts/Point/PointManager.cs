@@ -78,6 +78,7 @@ public class PointManager : MonoBehaviour
                 break;
             // ƒ|ƒCƒ“ƒg‰ÁŽZ‚È‚µ
             case RoleType.Bell:
+            case RoleType.ATBell:
                  NowPoint += 0;
                 break;
             // ‚Tƒ|ƒCƒ“ƒg‰ÁŽZ
@@ -95,9 +96,6 @@ public class PointManager : MonoBehaviour
             // ‚Q‚Oƒ|ƒCƒ“ƒg‰ÁŽZ
             case RoleType.StrongCherry:
                 NowPoint += 20;
-                break;
-            // ƒ|ƒCƒ“ƒg‰ÁŽZ‚È‚µ
-            case RoleType.ATBell:
                 break;
         }
         

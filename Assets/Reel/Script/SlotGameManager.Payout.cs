@@ -80,10 +80,10 @@ public partial class SlotGameManager
         if (LastPayout > 0) AddCredit(LastPayout);
         UpdatePayDisplay();
         UpdateCreditDisplay();
-        Debug.Log("[クロニクル] モード=" + (chronicleIsAT ? "AT" : "通常")
-            + " / 内部役=" + GetRoleName(CurrentRole)
-            + " / 入賞=" + GetHitRoleName(CurrentHitRole)
-            + " / PAY=" + LastPayout);
+        //Debug.Log("[クロニクル] モード=" + (chronicleIsAT ? "AT" : "通常")
+        //    + " / 内部役=" + GetRoleName(CurrentRole)
+        //    + " / 入賞=" + GetHitRoleName(CurrentHitRole)
+        //    + " / PAY=" + LastPayout);
     }
 
     // =========================================

@@ -4,7 +4,7 @@ public class GameConst
 {
     //Random.Range‚Ìˆø”—p
     public static readonly int RANDOM_MIN = 0;
-    public static readonly int RANDOM_MAX = 101;
+    public static readonly int RANDOM_MAX = 100;
 
     public static readonly float CLOSE_RIGHT_SHUTTER_POS_X = 178.0f;
     public static readonly float CLOSE_LEFT_SHUTTER_POS_X = -200.0f;

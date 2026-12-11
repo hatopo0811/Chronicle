@@ -12,6 +12,7 @@ public class UIManager : MonoBehaviour
 
 
     // デバックテキスト
+    [SerializeField] private TextMeshProUGUI nowHitRole;
     [SerializeField] private TextMeshProUGUI nowPoint;
     [SerializeField] private TextMeshProUGUI modeText;
     [SerializeField] private TextMeshProUGUI cycleText;
@@ -109,12 +110,13 @@ public class UIManager : MonoBehaviour
 
 
         // 常に表示
-        modeText.text        = "NowMode : "         + normalInstance.Mode.ToString();
-        cycleText.text       = "NowCycle : "        + normalInstance.cycleCount.ToString();
-        gameStateText.text   = "NowState : "        + normalInstance.GameState.ToString();
-        nowPoint.text        = "NowPoint : "        + pointInstance.NowPoint.ToString();
-        HiLowState.text      = "NowHiLowState : "   + lotteeryInstance.InternalState.ToString();
-        NowHiStateCount.text = "NowHiStateCount : " + lotteeryInstance.HighStateCount.ToString();
+        modeText.text        = "NowMode : "           + normalInstance.Mode.ToString();
+        cycleText.text       = "NowCycle : "          + normalInstance.cycleCount.ToString();
+        gameStateText.text   = "NowState : "          + normalInstance.GameState.ToString();
+        nowPoint.text        = "NowPoint : "          + pointInstance.NowPoint.ToString();
+        HiLowState.text      = "NowHiLowState : "     + lotteeryInstance.InternalState.ToString();
+        NowHiStateCount.text = "NowHighStateCount : " + lotteeryInstance.HighStateCount.ToString();
+        nowHitRole.text      = "NowHitRole : "        + SlotGameManager.instance.CurrentHitRole.ToString();
     }
 
     /// <summary>
