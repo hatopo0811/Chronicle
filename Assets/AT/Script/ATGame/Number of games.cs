@@ -18,7 +18,7 @@ public class Numberofgames : MonoBehaviour
     
     private int _scenarioNum;   
     public bool _continuing = true;
-    bool Setflag = false;
+    
 
     private void Start()
     {

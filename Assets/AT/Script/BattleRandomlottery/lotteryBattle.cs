@@ -19,7 +19,7 @@ public class lotteryBattle : MonoBehaviour
     //高確率かどうかの判定を行うフラグ
     private bool _Highstage = false;
 
-    bool _GetChery = false;
+    
     //弱チェ
     private int _cherryWeak;
     //強チェ

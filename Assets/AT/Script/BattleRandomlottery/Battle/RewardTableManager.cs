@@ -4,7 +4,8 @@ public class RewardTableManager : MonoBehaviour
 {
     [SerializeField]
     private RewadTableJudge _rewadTableJudge;
-
+    [SerializeField]
+    private RewardZensoku _rewardZensoku;
     public void GetTable(int TableId)
     {
         switch (TableId)
@@ -76,19 +77,20 @@ public class RewardTableManager : MonoBehaviour
     
    void GetVStock()
     {
-       Debug.Log("Vストックを獲得！");
+       //Debug.Log("Vストックを獲得！");
     }
     void GetZensoku()
     {
-       Debug.Log("全速を獲得！");
+       //Debug.Log("全速を獲得！");
+       _rewardZensoku.GetZensoku();
     }
     void GetGoldVStock()
     {
-       Debug.Log("ゴールドVストックを獲得！");
+       //Debug.Log("ゴールドVストックを獲得！");
     }
     void GetMiseteyaru()
     {
-       Debug.Log("見せてやるを獲得！");
+       //Debug.Log("見せてやるを獲得！");
     }
 
 

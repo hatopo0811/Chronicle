@@ -6703,6 +6703,7 @@ MonoBehaviour:
   nightBattle_UICanvas: {fileID: 18274085}
   AT_UICanvas: {fileID: 1767380346}
   CZ_UICanvas: {fileID: 0}
+  nowHitRole: {fileID: 0}
   nowPoint: {fileID: 2117296387}
   modeText: {fileID: 1381757164}
   cycleText: {fileID: 1508496040}
@@ -7480,6 +7481,7 @@ GameObject:
   - component: {fileID: 1791116595}
   - component: {fileID: 1791116594}
   - component: {fileID: 1791116596}
+  - component: {fileID: 1791116597}
   m_Layer: 0
   m_Name: ATBattle
   m_TagString: Untagged
@@ -7555,6 +7557,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RewardTableManager
   _rewadTableJudge: {fileID: 1791116596}
+  _rewardZensoku: {fileID: 0}
 --- !u!114 &1791116595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7581,6 +7584,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RewadTableJudge
   _rewardTableManager: {fileID: 1791116594}
+--- !u!114 &1791116597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791116588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8da1afd8f2f7a146add04c014691cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RewardZensoku
+  _slotGameManager: {fileID: 1411954678}
 --- !u!1 &1796060821
 GameObject:
   m_ObjectHideFlags: 0
