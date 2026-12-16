@@ -57,7 +57,7 @@ public class ChronicleVAimExistingReels : MonoBehaviour
     private Sprite originalCutInSprite;
 
     // 20→1のReelMaster.csvに対応する0-based中段Index。
-    // Double: 左中・下V / 中中V / 右上・中V
+    // Double: 左中・下V / 中中V / 右上・中V（右中段index15）
     // Single: 左下V / 中中V / 右上V（右上がり1ラインのみ）
     // Pink: 左中PinkV / 中中PinkV / 右中PinkV
     private int TargetCenterIndex(ReelController.ReelType reel)
@@ -89,6 +89,7 @@ public class ChronicleVAimExistingReels : MonoBehaviour
     public bool StartVAim()
     {
         if (IsPlaying || slotGameManager == null || presentation == null ||
+            presentation.IsPlaying ||
             leftReel == null || centerReel == null || rightReel == null)
         {
             Debug.LogWarning("[V疑似遊技] 参照不足または実行中です", this);
@@ -152,7 +153,15 @@ public class ChronicleVAimExistingReels : MonoBehaviour
         if (!leftReel.isSpinning || !centerReel.isSpinning || !rightReel.isSpinning)
         {
             Debug.LogError("[V疑似遊技] リールが回りません。遊戯説明パネル等を確認してください。", this);
-            // 通常処理へ誤復帰しないよう、再生を止めて調査を促す。
+            // 一部のリールだけ回り始めた場合も、疑似遊技を中断して
+            // 通常のGameManager参照と操作受付を確実に復旧する。
+            leftReel.isSpinning = false;
+            centerReel.isSpinning = false;
+            rightReel.isSpinning = false;
+            leftReel.isStopping = false;
+            centerReel.isStopping = false;
+            rightReel.isStopping = false;
+            RestoreWithoutSpin();
             return false;
         }
         if (logDetails) Debug.Log("[V疑似遊技] 開始 / " + Outcome + " / 右第一停止 Dキー固定");

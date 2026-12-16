@@ -116,7 +116,7 @@ public class UIManager : MonoBehaviour
         nowPoint.text        = "NowPoint : "          + pointInstance.NowPoint.ToString();
         HiLowState.text      = "NowHiLowState : "     + lotteeryInstance.InternalState.ToString();
         NowHiStateCount.text = "NowHighStateCount : " + lotteeryInstance.HighStateCount.ToString();
-        nowHitRole.text      = "NowHitRole : "        + SlotGameManager.instance.CurrentHitRole.ToString();
+        //nowHitRole.text      = "NowHitRole : "        + SlotGameManager.instance.CurrentHitRole.ToString();
     }
 
     /// <summary>
