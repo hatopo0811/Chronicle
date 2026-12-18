@@ -94,9 +94,10 @@ public class Normal_GameManager : MonoBehaviour
         return eNormalMode.Invalid;
     }
 
+    
+    
 
-    
-    
+
 
 
 }

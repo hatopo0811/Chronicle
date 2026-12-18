@@ -51,6 +51,7 @@ public enum eTargetPoint
 
 /// <summary>
 /// ライバルモード
+/// ★★★★★列挙子の名前をクロニクルのキャラの名前に変える
 /// </summary>
 public enum eRivalMode
 {

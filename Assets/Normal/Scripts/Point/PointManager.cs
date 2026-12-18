@@ -14,8 +14,6 @@ public class PointManager : MonoBehaviour
     [SerializeField] private SlotGameManager gameManager;
 
 
-    public RoleType RoleType { get; private set; } = RoleType.Lose;
-
     public eTargetPoint TargetPoint { get; private set; } = eTargetPoint.Invalid;
 
     // 現在のポイント
@@ -125,7 +123,47 @@ public class PointManager : MonoBehaviour
         
     }
 
+    /// <summary>
+    /// 規定ポイント到達時の抽選
+    /// 基本の優出モード突入率は33％、周期ごとに変化あり
+    /// </summary>
+    public void LotteryTargetPointReach()
+    {
 
+        if (NowPoint == (int)eTargetPoint.Point100)
+        {
+            // 1周期目は66％凸
+
+        }
+        else if (NowPoint == (int)eTargetPoint.Point200)
+        {
+            // 1周期目であれば前兆確定
+
+        }
+        else if (NowPoint == (int)eTargetPoint.Point300)
+        {
+            // モードBであれば前兆確定
+
+        }
+        else if (NowPoint == (int)eTargetPoint.Point400)
+        {
+
+
+        }
+        else if (NowPoint == (int)eTargetPoint.Point500)
+        {
+
+
+        }
+        else if (NowPoint == (int)eTargetPoint.Point600)
+        {
+            // モードAであれば前兆確定
+        
+        }
+
+
+
+    }
 
 
 }
