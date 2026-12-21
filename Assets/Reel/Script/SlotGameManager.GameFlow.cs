@@ -355,7 +355,7 @@ public partial class SlotGameManager
         
         nightBattle.ResetShutterPos();
 
-        NormalLotteryManager.instance.AddHiStateCount();
+        NormalLotteryManager.instance.AddHighStateCount();
 
         //ShowStoppedSymbols();
 

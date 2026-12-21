@@ -96,7 +96,7 @@ public class NormalLotteryManager : MonoBehaviour
     /// <summary>
     /// 通常時の高確状態ゲーム数加算
     /// </summary>
-    public void AddHiStateCount()
+    public void AddHighStateCount()
     {
         if (!IsHigh) return;
         HighStateCount++;
@@ -106,14 +106,16 @@ public class NormalLotteryManager : MonoBehaviour
             HighStateCount = 0;
         }
     }
-    
 
+
+    /// <summary>
+    /// 状態とレア役の2つの要素でのポイント特化ゾーン抽選
+    /// </summary>
+    /// <param name="internalState"></param>
+    /// <param name="currentRole"></param>
     public void LotteryPointFocusZone(eInternalState internalState, SlotGameManager.RoleType currentRole)
     {
-
-        Debug.Log($"hitRateID : {hitRateID}　/" + $"状態：{internalState} / " + $"役：{currentRole}");
-
-        // ★★★★役だけの抽選になってしまっているため改良必須★★★★
+        // 子役と状態で分岐
         switch (internalState, currentRole)
         {
             case (eInternalState.Normal,SlotGameManager.RoleType.Suika):
@@ -159,12 +161,18 @@ public class NormalLotteryManager : MonoBehaviour
         }
     }
 
+
+    /// <summary>
+    /// 状態とレア役の2つの要素でのCZ抽選
+    /// </summary>
+    /// <param name="internalState"></param>
+    /// <param name="currentRole"></param>
     public void LotteryCZ(eInternalState internalState, SlotGameManager.RoleType currentRole)
     {
 
         Debug.Log($"hitRateID : {hitRateID}　/" + $"状態：{internalState} / " + $"役：{currentRole}");
 
-        // ★★★★役だけの抽選になってしまっているため改良必須★★★★
+        // 子役と状態で分岐
         switch (internalState, currentRole)
         {
             case (eInternalState.Normal, SlotGameManager.RoleType.Suika):
@@ -197,10 +205,7 @@ public class NormalLotteryManager : MonoBehaviour
         Entity_CZData.Param rateData =
             MasterDataManager.instance.GetCZHitRate(hitRateID);
 
-        Debug.Log($"取得したID：{rateData?.ID}");
-        Debug.Log($"取得した当選率：{rateData?.hitRate}");
-
-        // rateDataはcurrentHitRole次第で決まる。]
+        // rateDataはcurrentHitRole次第で決まる
         if (rateData == null) return;
         if (Random.Range(GameConst.RANDOM_MIN, GameConst.RANDOM_MAX) < rateData.hitRate)
         {

@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 8
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6e81e00ef285a144a98bfb1d63c522e, type: 3}
+  m_Name: Mode_Heaven
+  m_EditorClassIdentifier: Assembly-CSharp::Entity_ModeHeavenData
+  sheets:
+  - name: ModeHeavenData
+    list:
+    - ID: 11
+      targetPoint: 100
+      rate: 33
+    - ID: 12
+      targetPoint: 200
+      rate: 100
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0
+    - ID: 0
+      targetPoint: 0
+      rate: 0

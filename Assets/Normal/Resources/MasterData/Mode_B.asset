@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 8
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 985128ae08c5e4d4a8f904c2e43a329e, type: 3}
+  m_Name: Mode_B
+  m_EditorClassIdentifier: Assembly-CSharp::Entity_ModeBData
+  sheets:
+  - name: ModeBData
+    list:
+    - ID: 11
+      targetPoint: 100
+      rate: 33
+    - ID: 12
+      targetPoint: 200
+      rate: 100
+    - ID: 21
+      targetPoint: 100
+      rate: 33
+    - ID: 22
+      targetPoint: 200
+      rate: 66
+    - ID: 23
+      targetPoint: 300
+      rate: 33
+    - ID: 24
+      targetPoint: 400
+      rate: 66
+    - ID: 25
+      targetPoint: 500
+      rate: 33
+    - ID: 26
+      targetPoint: 600
+      rate: 100
+    - ID: 31
+      targetPoint: 100
+      rate: 33
+    - ID: 32
+      targetPoint: 200
+      rate: 66
+    - ID: 33
+      targetPoint: 300
+      rate: 33
+    - ID: 34
+      targetPoint: 400
+      rate: 66
+    - ID: 35
+      targetPoint: 500
+      rate: 33
+    - ID: 36
+      targetPoint: 600
+      rate: 100
